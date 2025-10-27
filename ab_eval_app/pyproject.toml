@@ -1,0 +1,42 @@
+﻿[project]
+name = "ab-eval-app"
+version = "0.1.0"
+description = "Modular Streamlit app for A/B precision evaluation"
+authors = [{ name = "Your Name" }]
+requires-python = ">=3.9"
+dependencies = [
+    "streamlit>=1.37",
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "altair>=5.0",
+    "google-cloud-bigquery>=3.11",
+    "google-auth>=2.22",
+    "pandas-gbq>=0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.5.0",
+    "pytest>=7.4",
+]
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+ignore = []
+select = ["E", "F", "I", "B"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_unused_configs = true
+warn_return_any = true
+warn_unused_ignores = true
+strict_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
